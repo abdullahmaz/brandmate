@@ -620,6 +620,8 @@ async def send_message(
             if image_bytes:
                 try:
                     import base64 as _b64
+import utils.transport
+import utils.session
                     img_b64 = f"data:image/jpeg;base64,{_b64.b64encode(image_bytes).decode()}"
                     user_image_s3 = await storage_service.store_generated_image(img_b64, "user_upload")
                     print(f"DEBUG: User image stored in S3: {user_image_s3}")
